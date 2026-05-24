@@ -58,6 +58,7 @@ def init_distributed_mode(params):
 
     # SLURM job
     if params.is_slurm_job:
+        pass
 
         assert params.local_rank == -1   # on the cluster, this is handled by SLURM
 
@@ -152,7 +153,8 @@ def init_distributed_mode(params):
 
     # set GPU device
     if not params.cpu:
-        torch.cuda.set_device(params.local_rank)
+        pass
+        #torch.cuda.set_device(params.local_rank)
 
     # initialize multi-GPU
     if params.multi_gpu:
@@ -167,5 +169,5 @@ def init_distributed_mode(params):
         print("Initializing PyTorch distributed ...")
         torch.distributed.init_process_group(
             init_method='env://',
-            backend='nccl',
+        backend='gloo',
         )

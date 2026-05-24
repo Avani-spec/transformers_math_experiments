@@ -194,9 +194,19 @@ def create_datasets(input_file):
     # partition the input data into a training and the test set
     test_set_size = min(1000, int(len(words) * 0.1)) # 10% of the training set, or up to 1000 examples
 
-    rp = torch.randperm(len(words)).tolist()
-    train_words = [words[i] for i in rp[:-test_set_size]]
-    test_words = [words[i] for i in rp[-test_set_size:]]
+    if test_set_size == 0:
+        if len(words) > 1:
+            test_set_size = 1
+            rp = torch.randperm(len(words)).tolist()
+            train_words = [words[i] for i in rp[:-test_set_size]]
+            test_words = [words[i] for i in rp[-test_set_size:]]
+        else:
+            train_words = words
+            test_words = words
+    else:
+        rp = torch.randperm(len(words)).tolist()
+        train_words = [words[i] for i in rp[:-test_set_size]]
+        test_words = [words[i] for i in rp[-test_set_size:]]
     logger.info(f"split up the dataset into {len(train_words)} training examples and {len(test_words)} test examples")
     
     # wrap in dataset objects

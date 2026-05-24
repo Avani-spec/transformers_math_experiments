@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Generated outputs
+checkpoint/
+tokenizer_data/
+
+# Generated datasets
+V-input.txt
+V-input-tokenized.txt
+problem_4_cycle_free.txt
+
+# Plots / logs
+*.png
+*.log
+distribution.txt
+training_distribution.txt
